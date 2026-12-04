@@ -3,7 +3,7 @@ local wezterm = require 'wezterm'
 local mux = wezterm.mux
 local act = wezterm.action
 local constants = require "constants"
---local keys = require("keys")
+local keys = require("keys")
 local config = wezterm.config_builder()
 local launch_menu = {}
 -- Powershell configuration
@@ -38,7 +38,21 @@ table.insert(launch_menu, {
 	label = "Windows Command Prompt",
 	args = { "cmd", "-NoLogo" },
 })
+-- Ubuntu WSL
+table.insert(launch_menu, {
+	label = "Ubuntu (WSL)",
+	args = { "wsl.exe", "-d", "Ubuntu", "--cd", "~" },
+})
 config.launch_menu = launch_menu
+
+-- WSL Domains (allows multiplexing/cwd tracking inside Ubuntu)
+config.wsl_domains = {
+	{
+		name = "WSL:Ubuntu",
+		distribution = "Ubuntu",
+		default_cwd = "~",
+	},
+}
 
 -- For example, changing the initial geometry for new windows:
 config.initial_cols = 120
@@ -74,7 +88,7 @@ config.colors = {
 -- Keybinds
 -- Mapping Leader
 config.leader = { key = 'a', mods = 'CTRL' }
---keys.setup(config)
+keys.setup(config)
 -- config.keys = { key = 'v', mods = 'CTRL', action = act.PasteFrom 'Clipboard' },
 -- Wezterm Module for Tabline and installation
 -- local tabline = wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
